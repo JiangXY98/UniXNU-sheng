@@ -2772,7 +2772,11 @@ volatile uint32_t sheng_gpu_busy_pm;
 extern volatile uint32_t native_hid_input_events[8] __attribute__((weak_import));
 extern volatile int32_t native_keyboard_hid_stats[6] __attribute__((weak_import));
 extern volatile uint32_t native_adreno_method_stats[22][4] __attribute__((weak_import));
-uint32_t native_adreno_submit_count(void) __attribute__((weak_import));
+uint32_t native_adreno_submit_count(void) __attribute__((weak));
+// Weak default for kernels linked without Adreno740 user-client exports (Xcode 27 ld
+// rejects undefined weak_import calls through __auth_ptr, issue #181); behaviour
+// matches the previous runtime-null fallback (0 submits).
+uint32_t native_adreno_submit_count(void) { return 0; }
 bool sheng_sched_has_active_gpu_render(void) __attribute__((weak_import));
 extern volatile uint32_t native_thermal_info[9] __attribute__((weak_import));
 extern volatile int32_t native_thermal_now[8] __attribute__((weak_import));
